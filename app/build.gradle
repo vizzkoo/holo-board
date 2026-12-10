@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+}
+
+def buildNo = (System.getenv("VERSION_CODE") ?: "1").toInteger()
+
+android {
+    namespace 'com.stacknscale.holoboard'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.stacknscale.holoboard'
+        minSdk 24
+        targetSdk 34
+        versionCode buildNo
+        versionName "1.0.${buildNo}"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('holo.keystore')
+            storePassword System.getenv('KEYSTORE_PASS')
+            keyAlias 'holo'
+            keyPassword System.getenv('KEYSTORE_PASS')
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}

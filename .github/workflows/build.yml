@@ -1,0 +1,52 @@
+name: Build Android app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Rebuild app page and background art
+        run: |
+          cat art/bg.b64.part0 art/bg.b64.part1 art/bg.b64.part2 art/bg.b64.part3 | base64 -d > app/src/main/assets/bg.webp
+          echo "391147058b14db8573144a10ac421bfc33be9a686c6ba087e6d85908fba018db  app/src/main/assets/bg.webp" | sha256sum -c
+          cat web/index.b64.part0 web/index.b64.part1 web/index.b64.part2 | base64 -d > app/src/main/assets/index.html
+          echo "a65eb68e06221f02449476119e2889cdf0587fc16d99e391324bc7d04ba87b82  app/src/main/assets/index.html" | sha256sum -c
+
+      - name: Restore signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: echo "$KEYSTORE_B64" | base64 -d > app/holo.keystore
+
+      - name: Build the APK
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Publish the download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk HoloBoard.apk
+          gh release create "v1.0.${{ github.run_number }}" HoloBoard.apk \
+            --title "Holo Board 1.0.${{ github.run_number }}" \
+            --notes "Tap **HoloBoard.apk** below to download, then open it to install. Android only." \
+            --latest

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="holo_bg">#FF0B0906</color>
+    <style name="HoloTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/holo_bg</item>
+        <item name="android:statusBarColor">@color/holo_bg</item>
+        <item name="android:navigationBarColor">@color/holo_bg</item>
+        <item name="android:colorAccent">#FFE9B44C</item>
+    </style>
+</resources>
