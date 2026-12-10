@@ -25,6 +25,7 @@ jobs:
 
       - name: Rebuild app page and background art
         run: |
+          mkdir -p app/src/main/assets
           cat art/bg.b64.part0 art/bg.b64.part1 art/bg.b64.part2 art/bg.b64.part3 | base64 -d > app/src/main/assets/bg.webp
           echo "391147058b14db8573144a10ac421bfc33be9a686c6ba087e6d85908fba018db  app/src/main/assets/bg.webp" | sha256sum -c
           cat web/index.b64.part0 web/index.b64.part1 web/index.b64.part2 | base64 -d > app/src/main/assets/index.html
