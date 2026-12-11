@@ -1,0 +1,50 @@
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rebuild app page and background art
+        run: |
+          mkdir -p app/src/main/assets
+          cat art/bg.b64.part0 art/bg.b64.part1 art/bg.b64.part2 art/bg.b64.part3 | base64 -d > app/src/main/assets/bg.webp
+          echo "391147058b14db8573144a10ac421bfc33be9a686c6ba087e6d85908fba018db  app/src/main/assets/bg.webp" | sha256sum -c
+          cat web/index.b64.part0 web/index.b64.part1 web/index.b64.part2 | base64 -d > app/src/main/assets/index.html
+          echo "a65eb68e06221f02449476119e2889cdf0587fc16d99e391324bc7d04ba87b82  app/src/main/assets/index.html" | sha256sum -c
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build the website and iPhone web app
+        run: |
+          pip install pillow
+          python3 tools/make_pwa.py "${{ github.run_number }}-${{ github.sha }}"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

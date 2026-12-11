@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Holo Board · Stack N Scale</title>
+<meta name="description" content="The animated Stack N Scale hologram backdrop. Open it on iPhone or download it for Android.">
+<meta name="theme-color" content="#0b0906">
+<meta property="og:title" content="Holo Board · Stack N Scale">
+<meta property="og:description" content="Animated hologram billboard backdrop for coaching calls. iPhone and Android.">
+<meta property="og:image" content="https://vizzkoo.github.io/holo-board/app/icon-512.png">
+<link rel="icon" type="image/png" href="app/icon-192.png">
+<link rel="apple-touch-icon" href="app/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0906;--card:#16120a;--line:#2e2717;--ink:#f6eedc;--dim:#b3a688;--gold:#e9b44c;--gold2:#ffd98a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;gap:12px}
+header img{width:40px;height:40px;border-radius:50%}
+header b{font-size:18px;font-weight:800;line-height:1.1}
+header small{display:block;font-weight:600;color:var(--dim);font-size:12px}
+.hero{display:grid;gap:28px;margin-top:28px;align-items:center}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;font-weight:900;margin:0;text-wrap:balance;background:linear-gradient(180deg,#fff1bf,#f6c457 55%,#c4801c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;color:var(--dim);max-width:34em;margin:14px 0 0}
+.shot{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px #000c,0 0 0 1px #4a3c1e;background:#000 url(app/bg.webp) center/cover}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#ffe7a833 50%,transparent 60%);background-size:250% 100%;animation:sh 6s ease-in-out infinite}
+@keyframes sh{0%,70%{background-position:120% 0}100%{background-position:-120% 0}}
+.btns{display:grid;gap:12px;margin-top:24px}
+.btn{display:flex;align-items:center;gap:14px;text-decoration:none;border-radius:14px;padding:14px 18px;min-height:64px;font-weight:800;font-size:17px;border:1px solid var(--line);background:#1d180e}
+.btn small{display:block;font-weight:600;font-size:13px;opacity:.75}
+.btn svg{width:28px;height:28px;flex:none}
+.btn.gold{background:linear-gradient(180deg,#ffd98a,#d89a2e);color:#1a1204;border-color:#f3c46a}
+.btn:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.cards{display:grid;gap:16px;margin-top:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h2{font-size:19px;margin:0 0 10px;font-weight:800;color:var(--gold2)}
+.card ol{margin:0;padding-left:20px}.card li{margin:6px 0}
+.card.on{border-color:#8a6a2a;box-shadow:0 0 0 1px #8a6a2a,0 0 30px #e9b44c22}
+.feat{display:grid;gap:10px;margin-top:40px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.feat div{border-top:1px solid var(--line);padding-top:12px}
+.feat b{display:block;font-size:15px}.feat span{color:var(--dim);font-size:14px}
+footer{margin-top:40px;color:var(--dim);font-size:13px}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.cards{grid-template-columns:1fr 1fr}.btns{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="app/icon-192.png" alt=""><b>Holo Board<small>Stack N Scale</small></b></header>
+
+  <section class="hero">
+    <div>
+      <h1>Your call, on a hologram.</h1>
+      <p class="lead">Animated gold billboard backdrop for Stack N Scale coaching calls. Rotate announcements, drop a video into the projection, present full screen or record a looping background.</p>
+      <div class="btns">
+        <a class="btn gold" id="openApp" href="app/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span>Open the web app<small>iPhone, iPad or any browser</small></span></a>
+        <a class="btn" id="getApk" href="https://github.com/vizzkoo/holo-board/releases/latest/download/HoloBoard.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Download for Android<small>Installs like a regular app</small></span></a>
+      </div>
+    </div>
+    <div class="shot" role="img" aria-label="The Stack N Scale hologram backdrop"></div>
+  </section>
+
+  <section class="cards">
+    <div class="card" id="ios">
+      <h2>Put it on your iPhone</h2>
+      <ol>
+        <li>Open this page in <b>Safari</b> and tap <b>Open the web app</b>.</li>
+        <li>Tap the <b>Share</b> button (the square with the arrow).</li>
+        <li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+        <li>Open <b>Holo Board</b> from your home screen. It runs full screen and works offline.</li>
+      </ol>
+    </div>
+    <div class="card" id="android">
+      <h2>Put it on Android</h2>
+      <ol>
+        <li>Tap <b>Download for Android</b>.</li>
+        <li>When it finishes, tap <b>Open</b>, then <b>Install</b>.</li>
+        <li>If asked, allow installs from your browser, then go back and tap <b>Install</b>.</li>
+        <li>Open <b>Holo Board</b> from your home screen.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="feat">
+    <div><b>Billboard slides</b><span>Gold headlines, badges, icons and a live countdown.</span></div>
+    <div><b>Media slot</b><span>Tap "Add video / image here" to play your clip inside the projection.</span></div>
+    <div><b>Present</b><span>Full screen, sideways, screen stays awake.</span></div>
+    <div><b>Record</b><span>Save a looping video for Zoom, Teams or OBS backgrounds.</span></div>
+  </section>
+
+  <footer>Your slides and media stay on your own phone. Nothing is uploaded.</footer>
+</div>
+<script>
+{
+  const ua = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), android = /android/i.test(ua);
+  if (ios) { document.getElementById('ios').classList.add('on'); }
+  if (android) { const a = document.getElementById('getApk'), o = document.getElementById('openApp'); a.classList.add('gold'); o.classList.remove('gold'); a.parentNode.prepend(a); document.getElementById('android').classList.add('on'); document.querySelector('.cards').prepend(document.getElementById('android')); }
+}
+</script>
+</body>
+</html>
